@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How the Catholic Church Built the Modern World | Tony Peter</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            50: '#fdfbf7',
+                            100: '#fbf7ee',
+                            500: '#c5a059',
+                            600: '#b38f4b',
+                            700: '#947236',
+                        },
+                        church: '#1a2436'
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #c5a059; border-radius: 3px; }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100 font-sans transition-colors duration-200">
+
+    <!-- Top Navigation bar -->
+    <header class="sticky top-0 z-50 bg-church text-white border-b border-gold-500/30 px-4 py-3 flex justify-between items-center shadow-md">
+        <div class="flex items-center space-x-3">
+            <button id="menuToggle" class="lg:hidden text-gold-500 text-xl focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+            <span class="font-serif text-lg tracking-wide text-gold-500 font-bold">Tony Peter</span>
+        </div>
+        <div class="hidden md:flex space-x-6 text-sm tracking-wider font-semibold uppercase">
+            <a href="#intro" class="hover:text-gold-500 transition">Introduction</a>
+            <a href="#chapters" class="hover:text-gold-500 transition">The History</a>
+            <a href="#matrix" class="hover:text-gold-500 transition">Ecosystem Matrix</a>
+            <a href="#ledgers" class="hover:text-gold-500 transition">Master Ledgers</a>
+        </div>
+        <div class="flex items-center space-x-4">
+            <button id="themeToggle" class="text-gold-500 hover:text-gold-600 text-lg">
+                <i class="fas fa-moon dark:hidden"></i>
+                <i class="fas fa-sun hidden dark:inline"></i>
+            </button>
+            <a href="#chapters" class="bg-gold-500 hover:bg-gold-600 text-church px-4 py-1.5 rounded font-bold text-xs uppercase tracking-wider transition">Read Book</a>
+        </div>
+    </header>
+
+    <div class="flex">
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-14 z-40 w-72 h-[calc(100vh-3.5rem)] bg-stone-100 dark:bg-stone-900 border-r border-stone-200 dark:border-stone-800 p-4 overflow-y-auto custom-scrollbar transition-transform duration-300 ease-in-out">
+            <h3 class="text-xs font-bold uppercase tracking-widest text-gold-500 mb-4">Table of Contents</h3>
+            <nav class="space-y-1 text-sm">
+                <a href="#intro" class="block p-2 rounded hover:bg-gold-500/10 font-medium border-l-2 border-transparent hover:border-gold-500">Introduction</a>
+                
+                <div class="pt-2">
+                    <span class="text-xs font-bold text-stone-400 uppercase block px-2 mb-1">Part 1: Agriculture</span>
+                    <a href="#ch1" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 1: Monasteries Engines</a>
+                    <a href="#ch2" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 2: Tech Breakthroughs</a>
+                    <a href="#ch3" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 3: Animal Revolution</a>
+                    <a href="#ch4" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 4: Dairy Revolution</a>
+                    <a href="#ch5" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 5: Poultry & Stewardship</a>
+                    <a href="#ch6" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 6: Food Preservation</a>
+                </div>
+
+                <div class="pt-2">
+                    <span class="text-xs font-bold text-stone-400 uppercase block px-2 mb-1">Part 2: Healthcare</span>
+                    <a href="#ch7" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 7: Radical Care</a>
+                    <a href="#ch8" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 8: Public Hospitals</a>
+                    <a href="#ch9" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 9: Monastic Pharmacology</a>
+                    <a href="#ch10" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 10: Knights Hospitaller</a>
+                    <a href="#ch11" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 11: Medical Licensing</a>
+                </div>
+
+                <div class="pt-2">
+                    <span class="text-xs font-bold text-stone-400 uppercase block px-2 mb-1">Part 3: Education</span>
+                    <a href="#ch12" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 12: Free Literacy</a>
+                    <a href="#ch13" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 13: Charlemagne Mandate</a>
+                    <a href="#ch14" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 14: University Meritocracy</a>
+                    <a href="#ch15" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 15: Life as a Poor Student</a>
+                    <a href="#ch16" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 16: Scholastic Method</a>
+                </div>
+
+                <div class="pt-2">
+                    <span class="text-xs font-bold text-stone-400 uppercase block px-2 mb-1">Part 4-5: Societies & Work</span>
+                    <a href="#ch17" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 17: Papal Bull / Freedom</a>
+                    <a href="#ch18" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 18: Oxford & Cambridge</a>
+                    <a href="#ch19" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 19: Global New World</a>
+                    <a href="#ch20" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 20: Free Teaching Orders</a>
+                    <a href="#ch21" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 21: Hidden Nursing Founders</a>
+                    <a href="#ch22" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 22: Global Food Security</a>
+                </div>
+
+                <div class="pt-2">
+                    <span class="text-xs font-bold text-stone-400 uppercase block px-2 mb-1">Part 6: Science & Astronomy</span>
+                    <a href="#ch23" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 23: Anti-Science Myth</a>
+                    <a href="#ch24" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 24: Gregorian Calendar</a>
+                    <a href="#ch25" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 25: Cathedral Observatories</a>
+                    <a href="#ch26" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 26: Unrivaled Jesuit Science</a>
+                    <a href="#ch27" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 27: The Galileo Affair</a>
+                    <a href="#ch28" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 28: Revolution Pipeline</a>
+                </div>
+
+                <div class="pt-2">
+                    <span class="text-xs font-bold text-stone-400 uppercase block px-2 mb-1">Part 7: Economics & Law</span>
+                    <a href="#ch29" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 29: Canon & Roman Law</a>
+                    <a href="#ch30" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 30: Driving Economic Growth</a>
+                    <a href="#ch31" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 31: Stewardship & Free Market</a>
+                    <a href="#ch32" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 32: Salamanca & Human Rights</a>
+                </div>
+
+                <div class="pt-2">
+                    <span class="text-xs font-bold text-stone-400 uppercase block px-2 mb-1">Part 8-10: Art & Legacy</span>
+                    <a href="#ch34" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 34: The Visual Gospel</a>
+                    <a href="#ch35" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 35: Engineering Miracles</a>
+                    <a href="#ch36" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 36: Papal Venture Capitalism</a>
+                    <a href="#ch39" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 39: Gregor Mendel (Genetics)</a>
+                    <a href="#ch41" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 41: Priest Who Discovered Big Bang</a>
+                    <a href="#ch44" class="block p-1.5 pl-4 rounded hover:bg-gold-500/10 text-stone-600 dark:text-stone-400">Ch 44: Direct History Corrections</a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Body Wrapper -->
+        <main class="w-full lg:max-w-4xl px-6 md:px-12 py-8 mx-auto space-y-16">
+            
+            <!-- Hero Header Section -->
+            <section class="text-center py-12 border-b border-stone-200 dark:border-stone-800">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-serif font-black tracking-tight mb-4 text-church dark:text-white uppercase leading-tight">
+                    How The Catholic Church <br><span class="text-gold-500">Built The Modern World</span>
+                </h1>
+                <p class="text-lg md:text-xl font-medium tracking-widest uppercase text-stone-500 dark:text-stone-400 mb-6">
+                    The Evidence They Never Taught You
+                </p>
+                <div class="h-1 w-24 bg-gold-500 mx-auto mb-6"></div>
+                <p class="text-lg font-serif italic text-stone-600 dark:text-stone-300">By Tony Peter</p>
+            </section>
+
+            <!-- Quick Stats Dashboard Matrix -->
+            <section id="matrix" class="grid grid-cols-2 md:grid-cols-4 gap-4 py-6">
+                <div class="bg-church text-white p-4 rounded-lg border-b-4 border-gold-500 shadow text-center">
+                    <span class="block text-3xl font-black text-gold-500">75+</span>
+                    <span class="text-xs uppercase tracking-wider text-stone-300 font-semibold">Universities Before 1500</span>
+                </div>
+                <div class="bg-church text-white p-4 rounded-lg border-b-4 border-gold-500 shadow text-center">
+                    <span class="block text-3xl font-black text-gold-500">~5k</span>
+                    <span class="text-xs uppercase tracking-wider text-stone-300 font-semibold">Hospitals Run Globally</span>
+                </div>
+                <div class="bg-church text-white p-4 rounded-lg border-b-4 border-gold-500 shadow text-center">
+                    <span class="block text-3xl font-black text-gold-500">60M</span>
+                    <span class="text-xs uppercase tracking-wider text-stone-300 font-semibold">Students Enrolled Today</span>
+                </div>
+                <div class="bg-church text-white p-4 rounded-lg border-b-4 border-gold-500 shadow text-center">
+                    <span class="block text-3xl font-black text-gold-500">30+</span>
+                    <span class="text-xs uppercase tracking-wider text-stone-300 font-semibold">Moon Craters Named</span>
+                </div>
+            </section>
+
+            <!-- Introduction Section -->
+            <section id="intro" class="prose max-w-none dark:prose-invert border-b border-stone-200 dark:border-stone-800 pb-12">
+                <h2 class="text-2xl font-serif font-bold text-church dark:text-gold-500 border-b pb-2 mb-4">INTRODUCTION: The Great Misconception</h2>
+                <div class="space-y-4 text-stone-700 dark:text-stone-300 leading-relaxed text-base">
+                    <p class="font-semibold text-lg text-church dark:text-white">Before you read this book, consider one question: who do you think built the first university, the first public hospital, and proposed the Big Bang Theory? The answer to all three is the same — the Catholic Church.</p>
+                    <p>The Roman Catholic Church has been attacked for centuries. From the Reformation to the Enlightenment, popular culture presents it as corrupt, anti-science, and hostile to human progress — a relic of a darker age that held back civilization.</p>
+                    <p>These criticisms are not entirely without basis. Like every human institution spanning two thousand years, the Catholic Church has had its failures — corrupt popes, the Galileo affair, the Inquisition, and clerical abuse. Any honest account must face these squarely. Pope John Paul II did exactly that in 2000, issuing a sweeping apology for sins committed by Catholics throughout history.</p>
+                    <blockquote>
+                        "To reduce the Church to its failures is to miss the overwhelming majority of its story — a story of radical charity, tireless service, and world-transforming innovation."
+                    </blockquote>
+                    <p>The same institution accused of holding back progress actually invented the university system. The same Church called anti-science funded the greatest astronomical research of the medieval period, gave us the calendar we use today, and employed Catholic priests who discovered the Big Bang and the laws of genetics.</p>
+                    <div class="bg-stone-100 dark:bg-stone-900 border-l-4 border-gold-500 p-4 my-6 rounded">
+                        <h4 class="font-bold text-sm uppercase text-gold-500 mb-1">Target Audience Context</h4>
+                        <p class="text-sm">This book is written for Catholics and Christians aged 17 to 40 who have grown up hearing the attacks on Netflix, YouTube, or in classrooms without ever encountering the rich counter-evidence professional historians have known for decades.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Book Chapters Container Grid -->
+            <section id="chapters" class="space-y-12">
+                <h2 class="text-3xl font-serif font-black text-church dark:text-white text-center tracking-wide uppercase">Interactive Chapter Book</h2>
+                
+                <!-- Part 1 -->
+                <div class="border border-stone-200 dark:border-stone-800 rounded-lg p-6 bg-white dark:bg-stone-900/40 shadow-sm">
+                    <span class="text-xs font-bold text-gold-500 uppercase tracking-widest">PART ONE</span>
+                    <h3 class="text-xl font-serif font-bold text-church dark:text-white mb-4">The Agricultural Revolution (6th–12th Century)</h3>
+                    
+                    <div id="ch1" class="mb-6 pt-4 border-t border-stone-100 dark:border-stone-800">
+                        <h4 class="font-bold text-stone-800 dark:text-gold-500">Chapter 1 — Monasteries as Agricultural Engines</h4>
+                        <p class="text-sm mt-1 text-stone-600 dark:text-stone-300">Following the fall of Rome in 476 AD, fields returned to forest. The people who saved the large-scale farming techniques were not kings—they were monks. Under the Benedictine concept of <em>Ora et Labora</em> (Pray and Work), clearing a swamp or planting a field became a sacred pursuit of worship. Monks took marginal lands granted to them and transformed them into agricultural centers.</p>
+                        <div class="bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-400 p-3 rounded mt-3 text-xs font-medium">
+                            <i class="fas fa-bolt mr-1"></i> <strong>DID YOU KNOW?</strong> When the Cistercians arrived in Champagne, France, they found swampland. Within a generation, they created the vineyards that would produce the world's most famous wine. Champagne is a monastic invention.
+                        </div>
+                    </div>
+
+                    <div id="ch2" class="mb-6 pt-4 border-t border-stone-100 dark:border-stone-800">
+                        <h4 class="font-bold text-stone-800 dark:text-gold-500">Chapter 2 — Technological Breakthroughs: Water, Horses, and Iron</h4>
+                        <p class="text-sm mt-1 text-stone-600 dark:text-stone-300">The medieval abbey acted as an automated innovation hub eight centuries before the industrial revolution. Monks ran complex waterpower systems to mill grain, crush olives, and power bellows for metallurgy. They pioneered the heavy wheeled plough (carruca) and the highly productive three-field crop rotation system.</p>
+                    </div>
+
+                    <div id="ch3" class="mb-6 pt-4 border-t border-stone-100 dark:border-stone-800">
+                        <h4 class="font-bold text-stone-800 dark:text-gold-500">Chapter 3 — The Animal Revolution: Horse Collar, Horseshoes, and Granges</h4>
+                        <p class="text-sm mt-1 text-stone-600 dark:text-stone-300">Monks widely adopted and refined the padded horse collar, which shifted weight safely to the horse's shoulders, increasing pull power 5x. They forged iron horseshoes and pioneered the specialized Cistercian Grange system—outlying corporate farms managed by lay brothers that ran specialized lines of supply chains across countries.</p>
+                    </div>
+
+                    <div id="ch4" class="mb-6 pt-4 border-t border-stone-100 dark:border-stone-800">
+                        <h4 class="font-bold text-stone-800 dark:text-gold-500">Chapter 4 — The Dairy Revolution: Vaccaries, Hard Cheeses, and Butter Towers</h4>
+                        <p class="text-sm mt-1 text-stone-600 dark:text-stone-300">To handle surplus milk during Lent fasting periods, monks turned cheesemaking into a standardized science. Iconic hard cheeses like Port Salut, Trappist, Maroilles, Époisses, and Comté trace directly back to monastic origins. Surplus whey was funneled into pig farming to construct a zero-waste loop. Taxes collected for butter dispensations even financed magnificent cathedral builds like the famous "Butter Tower" of Rouen Cathedral.</p>
+                    </div>
+
+                    <div id="ch5" class="mb-6 pt-4 border-t border-stone-100 dark:border-stone-800">
+                        <h4 class="font-bold text-stone-800 dark:text-gold-500">Chapter 5 & 6 — Poultry Stewardship and Food Preservation Breakthroughs</h4>
+                        <p class="text-sm mt-1 text-stone-600 dark:text-stone-300">Since the consumption of four-legged animals was mostly forbidden to Benedictines, poultry yards (gallinarium) and dovecotes (pigeon towers) were engineered systematically for protein and high-nitrogen fertilizers. For meatless fasting days, monks pioneered systematic freshwater aquaculture. In brewing, monks discovered that hops acted as a natural preservative, transforming beer into a commercial product globally.</p>
+                    </div>
+                </div>
+
+                <!-- Part 2 -->
+                <div class="border border-stone-200 dark:border-stone-800 rounded-lg p-6 bg-white dark:bg-stone-900/40 shadow-sm">
+                    <span class="text-xs font-bold text-gold-500 uppercase tracking-widest">PART TWO</span>
+                    <h3 class="text-xl font-serif font-bold text-church dark:text-white mb-4">The Birth of Universal Healthcare (1st–15th Century)</h3>
+                    
+                    <div id="ch7" class="mb-6 pt-4 border-t border-stone-100 dark:border-stone-800">
+                        <h4 class="font-bold text-stone-800 dark:text-gold-500">Chapter 7 — The Early Church: Radical Care During Plagues</h4>
+                        <p class="text-sm mt-1 text-stone-600 dark:text-stone-300">In the ancient world, medicine was expensive and exclusive. When plagues hit Rome, physicians fled, leaving the poor to die. Driven by Christ's teaching "I was sick and you visited me," Christians stayed behind to provide shelter and basic nursing. This halved mortality rates in Christian-dominated spots and gave birth to the <em>Diakonia</em>—the world's first systematic social welfare hub.</p>
+                    </div>
+
+                    <div id="ch8" class="mb-6 pt-4 border-t border-stone-100 dark:border-stone-800">
+                        <h4 class="font-bold text-stone-800 dark:text-gold-500">Chapter 8 — The First Public Hospitals: The Basiliad and Fabiola</h4>
+                        <p class="text-sm mt-1 text-stone-600 dark:text-stone-300">The Council of Nicaea (325 AD) officially mandated that every cathedral city build a <em>xenodochium</em> (an inn for sick strangers). St. Basil of Caesarea built the Basiliad in 369 AD, featuring dedicated wings, rehab spaces, and living quarters for staff—creating the structural blueprint for modern general hospitals. St. Fabiola soon used her fortune to launch the first free public hospital in Western Europe.</p>
+                    </div>
+
+                    <div id="ch9" class="mb-6 pt-4 border-t border-stone-100 dark:border-stone-800">
+                        <h4 class="font-bold text-stone-800 dark:text-gold-500">Chapter 9 & 10 — Monastic Pharmacology and the Military-Medical Orders</h4>
+                        <p class="text-sm mt-1 text-stone-600 dark:text-stone-300">Monastery infirmaries engineered physic gardens, systematically testing herbs like willow bark (modern aspirin source) and distilling alcohol for early pharmacology. Benedictine Abbess Hildegard of Bingen cataloged groundbreaking medical reference books. In 1099, the Knights Hospitaller built a massive 2,000-bed trauma center in Jerusalem that treated Christians, Muslims, and Jews with strict hygiene protocols.</p>
+                    </div>
+
+                    <div id="ch11" class="mb-6 pt-4 border-t border-stone-100 dark:border-stone-800">
+                        <h4 class="font-bold text-stone-800 dark:text-gold-500">Chapter 11 — University Medical Schools and the Birth of Licensing</h4>
+                        <p class="text-sm mt-1 text-stone-600 dark:text-stone-300">Before the Church interfered, any fraud could pose as a healer. Through decrees at the Lateran Councils, the Church chartered institutional medical schools at Bologna, Paris, and Montpellier. They instituted strict multi-year curricula and examinations, birthing the licensed professional medical industry we rely on today.</p>
+                    </div>
+                </div>
+
+                <!-- Part 3 & 4 -->
+                <div class="border border-stone-200 dark:border-stone-800 rounded-lg p-6 bg-white dark:bg-stone-900/40 shadow-sm">
+                    <span class="text-xs font-bold text-gold-500 uppercase tracking-widest">PART THREE & FOUR</span>
+                    <h3 class="text-xl font-serif font-bold text-church dark:text-white mb-4">The Democratisation of Education & University Systems</h3>
+                    
+                    <div id="ch12" class="mb-6 pt-4 border-t border-stone-100 dark:border-stone-800">
+                        <h4 class="font-bold text-stone-800 dark:text-gold-500">Chapter 12 & 13 — Free Literacy & The Charlemagne Mandate (789 AD)</h4>
+                        <p class="text-sm mt-1 text-stone-600 dark:text-stone-300">Monastic and cathedral schools shattered Roman class divisions by offering rigorous free schooling funded by farm surpluses. In 789 AD, Emperor Charlemagne and the monk Alcuin of York enacted the <em>Admonitio Generalis</em>, creating Europe's first free public education network. The Third Lateran Council legally forbade charging poor scholars fees.</p>
+                    </div>
+
+                    <div id="ch14" class="mb-6 pt-4 border-t border-stone-100 dark:border-stone-800">
+                        <h4 class="font-bold text-stone-800 dark:text-gold-500">Chapter 14 & 15 — The University Meritocracy, Free Chests, and Chained Libraries</h4>
+                        <p class="text-sm mt-1 text-stone-600 dark:text-stone-300">The Church gave birth to the international university legal framework: Bologna (1088), Paris (1150), Oxford (1167), and Cambridge (1209). It was the only social sphere where a peasant's son could equal a prince via examination. To keep poor scholars from starving, the Church endowed the college system (like the Sorbonne), structured a book-rental ecosystem (pecia), and provided interest-free emergency loans from the University Chest.</p>
+                    </div>
+
+                    <div id="ch16" class="mb-6 pt-4 border-t border-stone-100 dark:border-stone-800">
+                        <h4 class="font-bold text-stone-800 dark:text-gold-500">Chapter 16 & 17 — The Scholastic Method, Critical Thinking, and Papal Bulls</h4>
+                        <p class="text-sm mt-1 text-stone-600 dark:text-stone-300">Medieval university training revolved around the <em>Disputatio</em>—intense logic-driven public debates where the strongest reasoned proof won. St. Thomas Aquinas built his masterworks by explicitly "steelmanning" his opponent's best arguments first. To protect this academic freedom from local kings, Popes issued Papal Bulls establishing international degree recognition (Studium Generale) and university legal autonomy.</p>
+                    </div>
+                </div>
+
+                <!-- Part 6 & 9 -->
+                <div class="border border-stone-200 dark:border-stone-800 rounded-lg p-6 bg-white dark:bg-stone-900/40 shadow-sm">
+                    <span class="text-xs font-bold text-gold-500 uppercase tracking-widest">PART SIX & NINE</span>
+                    <h3 class="text-xl font-serif font-bold text-church dark:text-white mb-4">Science, Astronomy & Genetics: The Church as Patron</h3>
+                    
+                    <div id="ch23" class="mb-6 pt-4 border-t border-stone-100 dark:border-stone-800">
+                        <h4 class="font-bold text-stone-800 dark:text-gold-500">Chapter 23 & 24 — Dismantling the Anti-Science Myth & The Gregorian Calendar</h4>
+                        <p class="text-sm mt-1 text-stone-600 dark:text-stone-300">Secular historians have completely discarded the 19th-century "conflict thesis." The Church actively promoted science to observe creation. In 1582, to fix a 10-day error drift in the Julian system, Pope Gregory XIII hired Jesuit mathematician Christoph Clavius to calculate the exact solar year, inventing the Gregorian calendar system used on every smartphone today.</p>
+                    </div>
+
+                    <div id="ch25" class="mb-6 pt-4 border-t border-stone-100 dark:border-stone-800">
+                        <h4 class="font-bold text-stone-800 dark:text-gold-500">Chapter 25 & 26 — Cathedrals as Solar Observatories & Jesuit Physics</h4>
+                        <p class="text-sm mt-1 text-stone-600 dark:text-stone-300">Massive cathedrals like San Petronio were structurally engineered as highly accurate pinhole camera solar observatories to observe sun beams along brass meridian lines. Jesuit priest scientists pioneered modern astrophysics (Secchi), stellar spectroscopy, atomic models (Boscovich), and seismology. Over 30 craters on the moon are named after them.</p>
+                    </div>
+
+                    <div id="ch27" class="mb-6 pt-4 border-t border-stone-100 dark:border-stone-800">
+                        <h4 class="font-bold text-stone-800 dark:text-gold-500">Chapter 27 & 28 — The Galileo Affair vs. The Real Scientific Pipeline</h4>
+                        <p class="text-sm mt-1 text-stone-600 dark:text-stone-300">The Galileo condemnation was a tragic mistake, but historically an exception. Galileo was never tortured and remained funded under comfortable house arrest. Meanwhile, Catholic giants like Roger Bacon (empirical scientific method pioneer), Albertus Magnus (natural history founder), and Nicolaus Copernicus (heliocentric pioneer) anchored the scientific boom.</p>
+                    </div>
+
+                    <div id="ch39" class="mb-6 pt-4 border-t border-stone-100 dark:border-stone-800">
+                        <h4 class="font-bold text-stone-800 dark:text-gold-500">Chapter 39 & 41 — Gregor Mendel (Genetics) & Georges Lemaître (Big Bang)</h4>
+                        <p class="text-sm mt-1 text-stone-600 dark:text-stone-300">Modern genetics was founded by an Augustinian monk, Gregor Mendel, tracking inheritance traits across 28,000 pea plants in his monastery garden. The Big Bang theory was discovered and calculated mathematically in 1927 by Monsignor Georges Lemaître, a Belgian priest and MIT physicist who proved using general relativity equations that the universe exploded out of a single cosmic egg moment of creation.</p>
+                    </div>
+                </div>
+
+                <!-- Part 7 -->
+                <div class="border border-stone-200 dark:border-stone-800 rounded-lg p-6 bg-white dark:bg-stone-900/40 shadow-sm">
+                    <span class="text-xs font-bold text-gold-500 uppercase tracking-widest">PART SEVEN</span>
+                    <h3 class="text-xl font-serif font-bold text-church dark:text-white mb-4">Economics, Law, and Capitalism</h3>
+                    
+                    <div id="ch29" class="mb-6 pt-4 border-t border-stone-100 dark:border-stone-800">
+                        <h4 class="font-bold text-stone-800 dark:text-gold-500">Chapter 29 & 30 — Canon Law, Economic Growth, and Early Banking Infrastructure</h4>
+                        <p class="text-sm mt-1 text-stone-600 dark:text-stone-300">By rediscovering Justinian's Roman law at the University of Bologna, Church scholars established a standard legal foundation for commercial transactions. Statistically, cities housing university law faculties experienced massive economic acceleration. Furthermore, religious-military orders like the Knights Templar engineered safe international letters of credit, while Franciscan friars founded the <em>Monti di Pietà</em>—the world's first charitable, interest-free community pawn banks to rescue the poor from loan sharks.</p>
+                    </div>
+
+                    <div id="ch31" class="mb-6 pt-4 border-t border-stone-100 dark:border-stone-800">
+                        <h4 class="font-bold text-stone-800 dark:text-gold-500">Chapter 31 & 32 — The Just Price & The Salamanca Origins of International Human Rights</h4>
+                        <p class="text-sm mt-1 text-stone-600 dark:text-stone-300">Theologians at the School of Salamanca formulated the first definitions of free market operations, subjective consumer value, and inflation. In 1532, confronting the Spanish conquest, Dominican Friar Francisco de Vitoria delivered explosive lectures asserting that indigenous peoples possessed innate natural property and sovereignty rights. This theological work laid the historical cornerstone for international law and the UN Universal Declaration of Human Rights.</p>
+                    </div>
+                </div>
+
+                <!-- Part 10 -->
+                <div class="border border-stone-200 dark:border-stone-800 rounded-lg p-6 bg-white dark:bg-stone-900/40 shadow-sm">
+                    <span class="text-xs font-bold text-gold-500 uppercase tracking-widest">PART TEN</span>
+                    <h3 class="text-xl font-serif font-bold text-church dark:text-white mb-4">The Modern Attacks — And What History Shows</h3>
+                    <div class="space-y-4 mt-2 text-sm text-stone-600 dark:text-stone-300">
+                        <p><strong>"The Church Caused the Dark Ages":</strong> Disproven. Barbarian invasions collapsed Roman infrastructure. The Church acted as the single remaining entity saving literacy, legal preservation, and medical systems.</p>
+                        <p><strong>"The Inquisition Killed Millions":</strong> Overstated. Modern data reveals the Spanish Inquisition executed between 3,000 and 5,000 people over 350 years—a tiny slice of what's claimed on social media, fewer than secular witch trials in Scotland/Germany.</p>
+                        <p><strong>"The Church Opposed Women's Rights":</strong> False. The Church pioneered global schooling for girls (Ursulines), appointed Europe's first female physics and math professors (Laura Bassi, Maria Agnesi), and named female intellectuals Doctors of the Church.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Master Ledgers Section -->
+            <section id="ledgers" class="space-y-8 border-t border-stone-200 dark:border-stone-800 pt-12">
+                <h2 class="text-2xl font-serif font-black text-church dark:text-gold-500 uppercase tracking-wider text-center">Master Ledgers Archive</h2>
+                
+                <!-- Tab Buttons -->
+                <div class="flex flex-wrap justify-center gap-2 border-b border-stone-200 dark:border-stone-800 pb-4">
+                    <button onclick="switchTab('edu')" id="btn-edu" class="tab-btn bg-gold-500 text-church font-bold px-4 py-2 rounded text-xs uppercase tracking-wider transition">Educational Institutions</button>
+                    <button onclick="switchTab('health')" id="btn-health" class="tab-btn bg-stone-200 dark:bg-stone-800 text-stone-700 dark:text-stone-300 font-bold px-4 py-2 rounded text-xs uppercase tracking-wider transition">Healthcare Centers</button>
+                    <button onclick="switchTab('scientists')" id="btn-scientists" class="tab-btn bg-stone-200 dark:bg-stone-800 text-stone-700 dark:text-stone-300 font-bold px-4 py-2 rounded text-xs uppercase tracking-wider transition">Catholic Scientists</button>
+                </div>
+
+                <!-- Ledger 1: Education -->
+                <div id="tab-edu" class="ledger-content block overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-church text-white uppercase text-xs tracking-wider border-b border-gold-500">
+                                <th class="p-3">Institution</th>
+                                <th class="p-3">Year / Location</th>
+                                <th class="p-3">Historical Significance</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-stone-200 dark:divide-stone-800">
+                            <tr class="hover:bg-gold-500/5">
+                                <td class="p-3 font-bold text-church dark:text-stone-200">University of Bologna</td>
+                                <td class="p-3">1088, Italy</td>
+                                <td class="p-3 text-stone-600 dark:text-stone-400">World's oldest continuously operating university; founded under Church legal authority.</td>
+                            </tr>
+                            <tr class="hover:bg-gold-500/5">
+                                <td class="p-3 font-bold text-church dark:text-stone-200">University of Paris</td>
+                                <td class="p-3 font-serif">c. 1150, France</td>
+                                <td class="p-3 text-stone-600 dark:text-stone-400">The intellectual 'Mother of European Universities'; protected under direct Papal Charter.</td>
+                            </tr>
+                            <tr class="hover:bg-gold-500/5">
+                                <td class="p-3 font-bold text-church dark:text-stone-200">University of Oxford</td>
+                                <td class="p-3">c. 1167, England</td>
+                                <td class="p-3 text-stone-600 dark:text-stone-400">Formalized in 1214 by a Papal Legate charter; built on Franciscan & Dominican houses of study.</td>
+                            </tr>
+                            <tr class="hover:bg-gold-500/5">
+                                <td class="p-3 font-bold text-church dark:text-stone-200">University of Salamanca</td>
+                                <td class="p-3">1218, Spain</td>
+                                <td class="p-3 text-stone-600 dark:text-stone-400">Pioneered standard international human rights law and early economics frameworks.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Ledger 2: Healthcare -->
+                <div id="tab-health" class="ledger-content hidden overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-church text-white uppercase text-xs tracking-wider border-b border-gold-500">
+                                <th class="p-3">Hospital Entity</th>
+                                <th class="p-3">Timeline / Founder</th>
+                                <th class="p-3">Historical Significance</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-stone-200 dark:divide-stone-800">
+                            <tr class="hover:bg-gold-500/5">
+                                <td class="p-3 font-bold text-church dark:text-stone-200">The Basiliad</td>
+                                <td class="p-3">369 AD — St. Basil</td>
+                                <td class="p-3 text-stone-600 dark:text-stone-400">First comprehensive public hospital complex in history with separate specialized wings.</td>
+                            </tr>
+                            <tr class="hover:bg-gold-500/5">
+                                <td class="p-3 font-bold text-church dark:text-stone-200">Hospital of St. Fabiola</td>
+                                <td class="p-3">c. 390 AD — Roman Matron</td>
+                                <td class="p-3 text-stone-600 dark:text-stone-400">The very first free, public, civilian medical hospital established in Western Europe.</td>
+                            </tr>
+                            <tr class="hover:bg-gold-500/5">
+                                <td class="p-3 font-bold text-church dark:text-stone-200">Jerusalem Hospitaller Base</td>
+                                <td class="p-3">c. 1099 — Knights Hospitaller</td>
+                                <td class="p-3 text-stone-600 dark:text-stone-400">2,000-bed unit treating all faiths equally; pioneered standardized line hygiene protocols.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Ledger 3: Scientists -->
+                <div id="tab-scientists" class="ledger-content hidden overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-church text-white uppercase text-xs tracking-wider border-b border-gold-500">
+                                <th class="p-3">Scientist</th>
+                                <th class="p-3">Ecclesial Standing</th>
+                                <th class="p-3">Foundational Discovery</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-stone-200 dark:divide-stone-800">
+                            <tr class="hover:bg-gold-500/5">
+                                <td class="p-3 font-bold text-church dark:text-stone-200">Nicolaus Copernicus</td>
+                                <td class="p-3">Catholic Cathedral Canon</td>
+                                <td class="p-3 text-stone-600 dark:text-stone-400">Formulated the heliocentric model positioning the Sun at the center of the solar system.</td>
+                            </tr>
+                            <tr class="hover:bg-gold-500/5">
+                                <td class="p-3 font-bold text-church dark:text-stone-200">Gregor Mendel</td>
+                                <td class="p-3">Augustinian Monk & Abbot</td>
+                                <td class="p-3 text-stone-600 dark:text-stone-400">Discovered the mathematical laws of genetic inheritance via controlled pea plant breeding.</td>
+                            </tr>
+                            <tr class="hover:bg-gold-500/5">
+                                <td class="p-3 font-bold text-church dark:text-stone-200">Georges Lemaître</td>
+                                <td class="p-3">Monsignor / Priest Physicist</td>
+                                <td class="p-3 text-stone-600 dark:text-stone-400">Discovered cosmic expansion equations and proposed the Big Bang Theory of creation.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Final Conclusion Section -->
+            <section class="bg-church text-white p-8 rounded-xl border border-gold-500/30 text-center space-y-4">
+                <h3 class="text-2xl font-serif font-bold text-gold-500">CONCLUSION: A Final Word</h3>
+                <p class="text-sm text-stone-300 max-w-2xl mx-auto leading-relaxed">
+                    The record, taken whole, tells a story completely disconnected from modern popular misconceptions. The Catholic Church built the agricultural, educational, legal, and astronomical blueprints undergirding the modern world.
+                </p>
+                <p class="text-xs font-serif italic text-gold-500">"That is not a matter of faith. It is a matter of historical record."</p>
+            </section>
+        </main>
+    </div>
+
+    <!-- Script Functions for Interactivity -->
+    <script>
+        // Responsive Mobile Menu Drawer Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('-translate-x-full');
+        });
+
+        // Dark/Light Mode Theme Toggle Logic
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+
+        // Tab Switching Engine for Master Ledgers
+        function switchTab(tabId) {
+            // Hide all ledger windows
+            document.querySelectorAll('.ledger-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.ledger-content').forEach(el => el.classList.remove('block'));
+            
+            // Show target ledger window
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+            document.getElementById('tab-' + tabId).classList.add('block');
+
+            // Reset tab button CSS styling styles
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-gold-500', 'text-church');
+                btn.classList.add('bg-stone-200', 'dark:bg-stone-800', 'text-stone-700', 'dark:text-stone-300');
+            });
+
+            // Activate current active button color styling
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('bg-stone-200', 'dark:bg-stone-800', 'text-stone-700', 'dark:text-stone-300');
+            activeBtn.classList.add('bg-gold-500', 'text-church');
+        }
+    </script>
+</body>
+</html>
